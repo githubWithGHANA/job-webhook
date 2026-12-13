@@ -15,10 +15,8 @@ def get(url):
         return json.load(r)
 
 def send(text):
-    data = urllib.parse.urlencode({"chat_id": os.environ["8445767577
-"], "text": text}).encode()
-    urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['9188916696:AAGWZGMFDd4SXtaCQDsNoc5ERoC_oPeR2Qs
-']}/sendMessage", data, timeout=30)
+    data = urllib.parse.urlencode({"chat_id": os.environ["CHAT_ID"], "text": text}).encode()
+    urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['TELEGRAM_TOKEN']}/sendMessage", data, timeout=30)
 
 def jobs(source, slug):
     if source == "greenhouse":
