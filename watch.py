@@ -54,8 +54,6 @@ for source, slugs in (("greenhouse", GREENHOUSE), ("lever", LEVER)):
                     exp = f"{max(years)}+ yrs" if years else "not stated, check"
                     send(f"{title}\n{slug} | {place}\nExperience: {exp}\n{url}")
                 seen.add(job_id)
-            if first:
-                send(f"Now watching {slug}: {matches} matching jobs already open.")
             state[key] = sorted(seen)
         except Exception as e:
             print(f"{key} failed: {type(e).__name__} {e}")
