@@ -1,0 +1,22 @@
+name: job-watch
+on:
+  # schedule:
+  #   - cron: "3-59/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: job-watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 watch.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+      - run: |
+          git config user.name job-watch
+          git config user.email job-watch@users.noreply.github.com
+          git add seen.json
+          git diff --cached --quiet || (git commit -m "update seen jobs" && git push)
